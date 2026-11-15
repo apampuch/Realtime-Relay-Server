@@ -19,7 +19,7 @@ The files `libgstrsrtp.so` `libgstrswebrtc.so` `libgstwebrtchttp.so` should all 
 
 ## Docker Compose File
 ```yaml
-name: remux-relay
+name: realtime-relay
 services:
   mediamtx:
     container_name: rr-mediamtx
@@ -37,21 +37,21 @@ services:
 
   web:
     container_name: rr-web
-    image: apampuch/remux-relay-web:latest
+    image: apampuch/realtime-relay-web:latest
     ports:
       - "8080:80"  # or whatever port you want to expose
 
   backend:
     container_name: rr-bridge
-    image: apampuch/remux-relay-bridge:latest
+    image: apampuch/realtime-relay-bridge:latest
     expose:
       - "3000"
     volumes:
       - socket-volume:/sockets
 
-  remux-relay:
-    container_name: rr-player
-    image: apampuch/remux-relay:latest
+  realtime-relay:
+    container_name: rr-server
+    image: apampuch/realtime-relay-server:latest
     depends_on:
       - mediamtx
     stdin_open: true   # -i
